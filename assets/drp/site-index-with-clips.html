@@ -1820,7 +1820,7 @@ nav.main a,.foot-links a{display:inline-flex;align-items:center;min-height:44px}
   var clips = [["drp-sip.webm", "drp-sip.mp4"], ["drp-pour.webm", "drp-pour.mp4"]];
   var clipRm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function schedClip(ms) { clearTimeout(clipTimer); clipTimer = setTimeout(playClip, ms); }
-  function stopClip() { clipEl.pause(); clipEl.classList.remove("on"); clipOn = false; schedClip(20000 + Math.random() * 10000); }
+  function stopClip() { clipEl.pause(); clipEl.classList.remove("on"); clipOn = false; schedClip(8000); }
   function playClip() {
     if (!active || document.hidden || state !== "intro" || talking || anim) { schedClip(4000); return; }
     var c = clips[ci]; ci = (ci + 1) % clips.length;
@@ -1831,7 +1831,7 @@ nav.main a,.foot-links a{display:inline-flex;align-items:center;min-height:44px}
   }
   clipEl.addEventListener("playing", function () { if (clipOn) clipEl.classList.add("on"); });
   clipEl.addEventListener("timeupdate", function () { if (clipEl.duration && clipEl.currentTime > clipEl.duration - 0.25) clipEl.classList.remove("on"); });
-  clipEl.addEventListener("ended", function () { clipEl.classList.remove("on"); clipOn = false; nextBlink = performance.now() + 1500; schedClip(20000 + Math.random() * 10000); });
+  clipEl.addEventListener("ended", function () { clipEl.classList.remove("on"); clipOn = false; nextBlink = performance.now() + 1500; schedClip(8000); });
   if (!clipRm) schedClip(8000);
   window.addEventListener("pointermove", function (e) { ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = performance.now(); }, { passive: true });
 
